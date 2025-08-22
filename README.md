@@ -12,3 +12,7 @@ Por isso, deu-se preferência a um estilo de programação estruturado. Ou seja,
 from tartaruga import *
 
 ```
+
+---
+
+Agradeço a Julio César Alves (@caburu) pela tradução de Python Turtle. Acima, o conteúdo original do README.

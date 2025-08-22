@@ -1,0 +1,8 @@
+from tartaruga import *
+
+exibir()
+velocidade(1)
+
+# AGORA É SUA VEZ DE COLOCAR OS COMANDOS
+# ESCREVA ABAIXO ↓ E LEMBRE QUE MAIÚSCULAS E MÍNUSCULAS SÃO IMPORTANTES
+
