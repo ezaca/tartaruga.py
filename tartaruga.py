@@ -1,7 +1,10 @@
 import turtle
 import random
 
-def ajuda(funcao = ""):
+VIRA = 90
+METADE = 45
+
+def AJUDA(funcao = ""):
 	'''Exibe a ajuda de uma função dada (ou caso nenhuma funcao seja passada,
 	   explica como usar o comando dir para listar as funções disponíveis).'''
 	if funcao != "":
@@ -9,133 +12,133 @@ def ajuda(funcao = ""):
 	else:
 		print("Use 'dir()' para ver as funções disponíveis")
 	
-def abaixar_caneta():
+def ABAIXAR_CANETA():
 	'''Os próximos comandos de movimento da tartaruga deixarão rastro'''
 	turtle.pendown()
 
-def andar_ate(x, y):
+def ANDAR_ATE(x, y):
 	'''Move a tartaruga até a posição (coordenadas x e y) passada'''
 	turtle.setpos(x, y)
 
-def andar_horizontal(distancia):
+def ANDAR_HORIZONTAL(distancia):
 	'''Move a tartaruga na horizontal pela distância dada'''
 	turtle.setx(distancia)
 	
-def andar_vertical(y):
+def ANDAR_VERTICAL(y):
 	'''Move a tartaruga na vertical pela distância dada'''
 	turtle.sety(y)
 
-def carimbar():
+def CARIMBAR():
 	'''Desenha uma cópia da tartaruga (como um carimbo)'''
 	turtle.stamp()
 
-def cor_caneta(cor):
-	'''Muda a cor da caneta (cores possíveis: azul, amarelo, branco, 
+def COR_CANETA(cor):
+	'''Muda a cor da caneta (cores possíveis: azul, amarelo, branco,
 		verde, vermelho, preto e rosa).'''		
 	turtle.pencolor(converte_cor(cor))
 	
-def cor_preenchimento(cor):
-	'''Mudar a cor de preenchimento (cores possíveis: azul, amarelo, branco, 
+def COR_PREENCHIMENTO(cor):
+	'''Mudar a cor de preenchimento (cores possíveis: azul, amarelo, branco,
 		verde, vermelho, preto e rosa).'''
 	turtle.fillcolor(converte_cor(cor))
 
-def cor_aleatoria():
+def COR_ALEATORIA():
 	'''Retorna uma cor aleatoria que pode ser usada como cor de caneta
 	   ou de preenchimento'''
 	return random.choice(list(dic_cores().keys()))
 
-def direcao():
+def DIRECAO():
 	'''Exibe a direção atual da tartaruga (ângulo)'''
 	return turtle.heading()
 
-def direita(angulo):
+def DIREITA(angulo):
 	'''Gira a tartaruga para a direita pelo ângulo dado'''
 	turtle.right(angulo)
-   
-def entrada_numero(titulo, mensagem, minimo, maximo):
+
+def ENTRADA_NUMERO(titulo, mensagem, minimo, maximo):
 	'''Pede um número ao usuário entre o valor mínimo e máximo passados,
-	   Utiliza uma caixa de diálogo com o título e a mensagem passados. 
+	   Utiliza uma caixa de diálogo com o título e a mensagem passados.
 	   Retorna o número do usuário'''
 	return turtle.numinput(titulo, mensagem, minimo, minimo, maximo)
 
-def entrada_texto(titulo, mensagem):
+def ENTRADA_TEXTO(titulo, mensagem):
 	'''Pede um texto ao usuário utilizando uma caixa de diálogo com o
 	   título e a mensagem passados. Retorna o texto do usuário'''
 	return turtle.textinput(titulo, mensagem)
 	
-def escrever(texto):
+def ESCREVER(texto):
 	'''Escreve na tela o texto passado'''
 	turtle.write(texto)
 
-def esquerda(angulo):
+def ESQUERDA(angulo):
 	'''Gira a tartaruga para a esquerda pelo ângulo dado'''
 	turtle.left(angulo)
 
-def exibir():
+def EXIBIR():
 	'''Exibe a tartaruga na tela'''
 	turtle.shape("turtle")
 	turtle.showturtle()
 
-def iniciar_preenchimento():
+def INICIAR_PREENCHIMENTO():
 	'''Os desenhos seguintes passam a ser preenchidos'''
 	turtle.begin_fill()
 	
-def levantar_caneta():
+def LEVANTAR_CANETA():
 	'''Os próximos comandos de movimento da tartaruga não deixarão mais rastro'''
 	turtle.penup()
 
-def mudar_direcao(angulo):
+def MUDAR_DIRECAO(angulo):
 	'''Muda a direção da tartaruga pelo ângulo dado'''
 	turtle.setheading(angulo)
 
-def finalizar_preenchimento():
+def FINALIZAR_PREENCHIMENTO():
 	'''Os desenhos seguintes deixam de ser preenchidos'''
 	turtle.end_fill()
 
-def ponto():
+def PONTO():
 	'''Desenha um ponto na tela'''
 	turtle.dot()
 
-def posicao():
+def POSICAO():
 	'''Retorna a posição atual da tartaruga'''
 	return turtle.position()
 
-def posicionar_aleatorio():
+def POSICIONAR_ALEATORIO():
 	'''Posiciona a tartaruga em uma posicao aleatoria da tela'''
-	levantar_caneta()
+	LEVANTAR_CANETA()
 	x = random.randrange(-turtle.window_width()//2, turtle.window_width()//2)
 	y = random.randrange(-turtle.window_height()//2, turtle.window_height()//2)		
-	andar_ate(x, y)
-	abaixar_caneta()
+	ANDAR_ATE(x, y)
+	ABAIXAR_CANETA()
 
-def pra_frente(distancia):
+def PRAFRENTE(distancia):
 	'''Move a tartaruga pra frente pela distância dada'''
 	turtle.forward(distancia)
 
-def pra_tras(distancia):
+def PRATRAS(distancia):
 	'''Mover a tartaruga pra trás pela distância dada'''
 	turtle.backward(distancia)
 
-def reiniciar():
+def REINICIAR():
 	'''Apaga os desenhos e retorna a tartaruga para a posição inicial'''
 	turtle.reset()
 	
-def terminar():
+def TERMINAR():
 	'''Termina o desenho (libera a janela de exibição)'''
 	turtle.done()
 	
-def velocidade(valor):
+def VELOCIDADE(valor):
 	'''Altera a velocidade do desenho (valores de 1 a 10)'''
 	turtle.speed(valor)
 
-def voltar_casa():
+def VOLTAR_CASA():
 	'''Retorna a tartaruga para a posição original (coordenadas 0,0)'''
 	turtle.home()
 
 # Funções auxiliares
 
 def dic_cores():
-	return {"azul":"blue", "amarelo":"yellow", "branco":"white", 
+	return {"azul":"blue", "amarelo":"yellow", "branco":"white",
 		"verde":"green", "vermelho":"red", "preto":"black", "rosa":"pink"}
 
 def converte_cor(cor):
@@ -148,4 +151,4 @@ def converte_cor(cor):
 
 print("Tartaruga - https://github.com/caburu/tartaruga")
 print("Versão: Jun-2017")
-exibir()
+EXIBIR()
